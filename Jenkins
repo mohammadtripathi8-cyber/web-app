@@ -3,7 +3,7 @@ pipeline {
 	stages {
 		stage("Fetch code") {
 			steps {
-				git branch: 'main', url:https://github.com/mohammadtripathi8-cyber/web-app.git
+				git branch: 'main', url:'https://github.com/mohammadtripathi8-cyber/web-app.git'
 			}
 		}
 		stage("Build Docker Image") {
@@ -28,7 +28,7 @@ pipeline {
                 }
 		stage("Update image to minikube") {
 			steps{
-				sh 'kubectl set image deployment proj2 httpd=mhdtri/web-app:${BUILD_NUMBER}'
+				sh 'kubectl set image deployment web-app nginx=mhdtri/web-app:${BUILD_NUMBER}'
 			}
 		}
 
